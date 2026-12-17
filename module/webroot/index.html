@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Duck Wakeups</title>
+<link rel="stylesheet" href="https://mui.kernelsu.org/internal/insets.css">
+<link rel="icon" href="duck.png">
+<link rel="stylesheet" href="style.css">
+<script>
+try {
+	const t = localStorage.getItem('wakeups-theme') ||
+		(matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+	document.documentElement.dataset.theme = t;
+} catch (e) {}
+</script>
+</head>
+<body>
+<header>
+	<div>
+		<div class="brand"><img src="duck.png" alt=""><h1>Duck Wakeups</h1></div>
+		<p id="kernel" class="muted small"></p>
+	</div>
+	<button id="theme" class="icon" aria-label="Switch light or dark">
+		<svg class="sun" viewBox="0 0 24 24" width="22" height="22"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></svg>
+		<svg class="moon" viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M20.5 14.6A8.5 8.5 0 0 1 9.4 3.5a8.5 8.5 0 1 0 11.1 11.1z"/></svg>
+	</button>
+</header>
+
+<main>
+	<div id="banners"></div>
+
+	<section class="tab" data-tab="overview">
+		<div class="card">
+			<h2 data-t>Session</h2>
+			<div class="stats" id="session"></div>
+			<div class="buttons">
+				<button id="btn-reset" data-t>New session</button>
+				<button id="btn-save" class="ghost" data-t>Save report</button>
+			</div>
+			<div id="notes"></div>
+		</div>
+		<div class="card hidden" id="summary-card">
+			<h2 data-t>At a glance</h2>
+			<div id="summary"></div>
+		</div>
+		<div class="card">
+			<h2 data-t>Monitors</h2>
+			<p class="muted small" data-t>Turning one on starts a new session. Apps can see monitors while they run, so turn them off when you are done.</p>
+			<div id="mods"></div>
+		</div>
+	</section>
+
+	<section class="tab hidden" data-tab="sleep">
+		<div class="off hidden" data-off="wake_mon"></div>
+		<div class="on" data-on="wake_mon">
+			<div class="card">
+				<div class="stats" id="wake-stats"></div>
+				<div id="wake-note"></div>
+			</div>
+			<div class="card">
+				<h2 data-t>What wakes the CPU</h2>
+				<div id="wake-tasks"></div>
+			</div>
+			<div class="card">
+				<h2 data-t>Wake sources</h2>
+				<div id="wake-irqs"></div>
+			</div>
+		</div>
+	</section>
+
+	<section class="tab hidden" data-tab="response">
+		<div class="off hidden" data-off="binder_lat"></div>
+		<div class="on" data-on="binder_lat">
+			<div class="card">
+				<h2 data-t>Response times</h2>
+				<p class="muted small" data-t>How long calls between apps and system services wait before the other side picks them up.</p>
+				<div id="lat-table"></div>
+			</div>
+			<div class="card">
+				<h2 data-t>Slowest calls</h2>
+				<div id="lat-out"></div>
+			</div>
+		</div>
+	</section>
+
+	<section class="tab hidden" data-tab="frozen">
+		<div class="off hidden" data-off="binder_frozen"></div>
+		<div class="on" data-on="binder_frozen">
+			<div class="card">
+				<h2 data-t>Calls to frozen apps</h2>
+				<p class="muted small" data-t>Background apps are frozen to save battery. Calls sent to them wait until they are thawed; a lot of them can mean late notifications or an app the system keeps waking.</p>
+				<div id="frz"></div>
+			</div>
+		</div>
+	</section>
+</main>
+
+<nav id="tabs">
+	<button data-tab="overview" class="active">
+		<svg viewBox="0 0 24 24"><path fill="currentColor" d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg>
+		<span data-t>Overview</span>
+	</button>
+	<button data-tab="sleep">
+		<svg viewBox="0 0 24 24"><path fill="currentColor" d="M20.5 14.6A8.5 8.5 0 0 1 9.4 3.5a8.5 8.5 0 1 0 11.1 11.1z"/></svg>
+		<span data-t>Sleep</span>
+	</button>
+	<button data-tab="response">
+		<svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M12 7v5l3 2"/><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.2"/></svg>
+		<span data-t>Response</span>
+	</button>
+	<button data-tab="frozen">
+		<svg viewBox="0 0 24 24"><g stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M9 3.5l3 2.5 3-2.5M9 20.5l3-2.5 3 2.5"/></g></svg>
+		<span data-t>Frozen</span>
+	</button>
+</nav>
+
+<div id="toast" class="toast hidden"></div>
+<script src="zh.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

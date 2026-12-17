@@ -1,0 +1,2 @@
+obj-m += binder_lat.o
+ccflags-y += $(if $(shell grep -s android_vh_binder_transaction_received $(srctree)/include/trace/hooks/binder.h),-DKMON_RX_HOOK)

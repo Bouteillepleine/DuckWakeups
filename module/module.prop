@@ -1,0 +1,7 @@
+id=duck_wakeups
+name=Duck Wakeups
+version=v1.0
+versionCode=1
+author=XxxY
+description=Deep sleep, CPU wakeups, app response times and calls to frozen apps
+updateJson=https://github.com/Bouteillepleine/DuckWakeups/releases/latest/download/update.json
